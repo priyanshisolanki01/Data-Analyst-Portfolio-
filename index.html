@@ -1,0 +1,955 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Priyanshi Solanki | Data Analyst Portfolio</title>
+
+<meta name="description" content="Priyanshi Solanki's Data Analyst portfolio showcasing Excel, SQL, Python, Power BI and Tableau projects.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080d1b;
+  --surface: #10182b;
+  --surface2: #151f36;
+  --text: #f4f6ff;
+  --muted: #a0abc3;
+  --purple: #a78bfa;
+  --blue: #60a5fa;
+  --cyan: #67e8f9;
+  --border: rgba(255,255,255,0.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,13,27,0.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-content {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--cyan);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: white;
+  border: 1px solid var(--border);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 20px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 80px 0;
+  background:
+    radial-gradient(circle at 80% 30%, rgba(124,58,237,.18), transparent 35%),
+    radial-gradient(circle at 10% 80%, rgba(37,99,235,.14), transparent 30%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--cyan);
+  background: rgba(103,232,249,.08);
+  border: 1px solid rgba(103,232,249,.2);
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, var(--purple), var(--blue), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: linear-gradient(100deg, #7c3aed, #3b82f6);
+  color: white;
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  opacity: .9;
+}
+
+.profile-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-frame {
+  width: 290px;
+  height: 350px;
+  border: 2px solid rgba(167,139,250,.65);
+  border-radius: 35px;
+  padding: 10px;
+  background: linear-gradient(145deg, #312e81, #172554);
+  box-shadow: 0 20px 70px rgba(59,130,246,.18);
+  transform: rotate(2deg);
+}
+
+.profile-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 27px;
+  transform: rotate(-2deg);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 35px;
+  border-radius: 18px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.about-box p {
+  color: var(--muted);
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 23px;
+  transition: .3s;
+}
+
+.skill-card:hover {
+  border-color: var(--purple);
+  transform: translateY(-5px);
+}
+
+.skill-card h3 {
+  color: var(--cyan);
+  font-size: 17px;
+  margin-bottom: 13px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+}
+
+.project-card img {
+  width: 100%;
+  height: 235px;
+  object-fit: cover;
+  background: var(--surface2);
+  display: block;
+}
+
+.project-content {
+  padding: 25px;
+}
+
+.project-content h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.project-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.project-content ul {
+  padding-left: 19px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tools span {
+  font-size: 11px;
+  padding: 5px 10px;
+  color: var(--cyan);
+  background: rgba(103,232,249,.08);
+  border-radius: 20px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.project-links a {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-links a:hover {
+  color: var(--cyan);
+}
+
+/* EDUCATION & CERTIFICATES */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.info-card h3 {
+  color: var(--cyan);
+  margin-bottom: 15px;
+}
+
+.info-card p {
+  color: var(--muted);
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.info-card strong {
+  color: var(--text);
+}
+
+/* CONTACT */
+
+.contact-box {
+  text-align: center;
+  background: linear-gradient(130deg, #172554, #312e81);
+  padding: 45px 25px;
+  border-radius: 22px;
+}
+
+.contact-box h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.contact-box p {
+  color: #cbd5e1;
+  margin-bottom: 24px;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.socials a {
+  padding: 10px 17px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  font-size: 13px;
+}
+
+@media(max-width: 800px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .profile-wrap {
+    grid-row: 1;
+  }
+
+  .profile-frame {
+    width: 230px;
+    height: 275px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: #10182b;
+    padding: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media(max-width: 520px) {
+  .skills-grid,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .about-box {
+    padding: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="container nav-content">
+    <a href="#home" class="logo">PS.</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <span class="tag">Aspiring Data Analyst</span>
+
+      <h1>
+        Hi, I'm <br>
+        <span class="gradient">Priyanshi Solanki</span>
+      </h1>
+
+      <p>
+        I am a results-driven Data Analyst with expertise in Excel, Power BI, and Tableau. I specialize in transforming complex, raw datasets into insightful, interactive dashboards that enable data-driven decision-making. My portfolio includes dashboards on International Sales, Video Game Sales, and Student Academic Performance, with a strong focus on KPI tracking, trend analysis, and performance optimization.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">Explore My Projects ↗</a>
+
+        <a
+          href="https://www.linkedin.com/in/priyanshi-solanki-84185a43b/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline">
+          LinkedIn Profile ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="profile-wrap">
+      <div class="profile-frame">
+        <img
+          src="priyanshi.picture.jpeg"
+          alt="Priyanshi Solanki"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x700/172554/e2e8f0?text=Add+Priyanshi+Photo';">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>About <span class="gradient">Me</span></h2>
+      <p>Getting to know the person behind the data.</p>
+    </div>
+
+    <div class="about-box">
+      <p>
+        I am Priyanshi Solanki, a Bachelor of Commerce (Honours)
+        graduate from the University of Delhi, School of Open Learning.
+
+        I have developed an interest in data analytics and business
+        intelligence, working with tools such as Advanced Excel,
+        SQL, Python, Power BI and Tableau.
+
+        Through practical projects, I explore datasets, analyze
+        business performance, create dashboards and communicate
+        insights through visual storytelling.
+
+        I am continuously learning and looking for opportunities
+        to apply my analytical skills in real-world business
+        environments.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Technical <span class="gradient">Skills</span></h2>
+      <p>Tools and technologies I work with.</p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Spreadsheet Analysis</h3>
+        <p>Advanced Excel, Pivot Tables, Power Query, Excel Automation</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Business Intelligence</h3>
+        <p>Power BI, Tableau, Data Visualization</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Databases</h3>
+        <p>SQL Server, MySQL</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Programming</h3>
+        <p>Python, R Programming</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Python Libraries</h3>
+        <p>Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Data Operations</h3>
+        <p>Data Cleaning, Data Modelling, Python Automation</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Featured <span class="gradient">Projects</span></h2>
+      <p>Practical projects showcasing data analysis and visualization.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 -->
+
+      <article class="project-card">
+        <img
+          src="int.sales.dashboard.jpeg"
+          alt="International Sales Dashboard"
+          onerror="this.onerror=null;this.src='https://placehold.co/900x500/172554/e2e8f0?text=International+Sales+Dashboard';">
+
+        <div class="project-content">
+          <h3>International Sales Dashboard</h3>
+
+          <p>
+            This Tableau dashboard presents global sales performance for the last 12 months across 48 countries. It tracks Total International Sales of $24.8M (+12.5% vs PY), 186K Total Orders, $133.33 Avg. Order Value, and $6.7M Profit.
+          </p>
+
+          <ul>
+            <li>Analyzed sales, orders and profitability.</li>
+            <li>Explored geographical and monthly sales trends.</li>
+            <li>Compared product and regional performance.</li>
+          </ul>
+
+          <div class="tools">
+            <span>Power BI</span>
+            <span>Tableau</span>
+            <span>Data Visualization</span>
+          </div>
+            </a>
+          </div>
+      </article>
+
+      <!-- PROJECT 2 -->
+
+      <article class="project-card">
+        <img
+          src="video.game.salesdb.png"
+          alt="Sales Dashboard"
+          onerror="this.onerror=null;this.src='https://placehold.co/900x500/172554/e2e8f0?text=Sales+Dashboard';">
+
+        <div class="project-content">
+          <h3>video game salesDashboard</h3>
+
+          <p>
+            This video game sales dashboard summarizes global performance with key KPIs like total sales, games, publishers, platforms, and top seller Wii Sports. It visualizes top 10 games, genre-wise, platform-wise, year-wise trends, top publishers, and regional sales for quick business insights and comparison.
+          </p>
+
+          <ul>
+            <li>Analyzed revenue, profit and discounts.</li>
+            <li>Explored regional and product-wise performance.</li>
+            <li>Examined customer spending and sales returns.</li>
+          </ul>
+
+          <div class="tools">
+            <span>Advanced Excel</span>
+            <span>SQL</span>
+            <span>Data Analysis</span>
+          </div>
+            </a>
+          </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+
+      <article class="project-card">
+        <img
+          src="students.acd.analysisabc.png"
+          alt="students academic analysis Dashboard"
+          onerror="this.onerror=null;this.src='https://placehold.co/900x500/172554/e2e8f0?text=Video+Game+Sales';">
+
+        <div class="project-content">
+          <h3>Students Academic Analysis Dashboard</h3>
+
+          <p>
+            This Power BI Student Academic Performance Dashboard analyzes 10 students across English, Maths, Hindi, Science, Social Science, and Sanskrit. It tracks total marks 4K, ranks, and subject-wise scores with KPIs, stacked charts, donut charts, and grade-wise analysis for comparing performance, identifying strengths, weaknesses, and supporting academic improvement decisions effectively easily
+          </p>
+
+          <ul>
+            <li>Analyzed regional and global sales.</li>
+            <li>Identified top-selling games and publishers.</li>
+            <li>Compared genre and platform performance.</li>
+          </ul>
+
+          <div class="tools">
+            <span>Advanced Excel</span>
+            <span>Pivot Tables</span>
+            <span>Data Visualization</span>
+          </div>
+            </a>
+          </div>
+      </article>
+
+<!-- PROJECT 4 -->
+
+      <article class="project-card">
+        <img
+          src="hr.attendence.analysis.png"
+          alt="HR attendance analysis Dashboard"
+          onerror="this.onerror=null;this.src='https://placehold.co/900x500/172554/e2e8f0?text=Video+Game+Sales';">
+
+        <div class="project-content">
+          <h3>HR Attendance Analysis Dashboard</h3>
+
+          <p>
+            This Power BI HR Attendance Dashboard analyzes attendance for 980 employees with 8.72 avg total hours, 9.74 avg late arrival, and 7.72 avg productive hours. It visualizes work mode, department-wise attendance, late arrival trends, and leave patterns with filters for employment type, shift, location, and gender for better HR planning.
+          </p>
+          <ul>
+            <li>Analyzed regional and global sales.</li>
+            <li>Identified top-selling games and publishers.</li>
+            <li>Compared genre and platform performance.</li>
+          </ul>
+
+          <div class="tools">
+            <span>Advanced Excel</span>
+            <span>Pivot Tables</span>
+          </div>
+            </a>
+          </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<style>
+    /* --- Certifications Section --- */
+    .certifications-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+    }
+
+    .cert-card {
+        background: var(--bg-card, #ffffff);
+        border: 1px solid var(--border, #e2e8f0);
+        border-radius: 12px;
+        padding: 26px;
+        box-shadow: var(--shadow, 0 4px 20px rgba(15, 23, 42, 0.06));
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cert-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+    }
+
+    .cert-issuer {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--primary, #2563eb);
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .cert-card h3 {
+        font-size: 1.15rem;
+        color: var(--text-dark, #0f172a);
+        margin-bottom: 10px;
+    }
+
+    .cert-card p {
+        font-size: 0.92rem;
+        color: var(--text-muted, #475569);
+        margin-bottom: 20px;
+    }
+
+    .cert-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: var(--primary, #2563eb);
+    }
+
+    .cert-link:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 960px) {
+        .certifications-grid {
+            grid-template-columns: 1fr;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+    }
+</style>
+
+<section id="certifications">
+    <div class="container">
+        <div class="section-header">
+            <h2>Certifications</h2>
+            <p>Verified credentials and simulations supporting my analytics and financial background.</p>
+        </div>
+        <div class="certifications-grid">
+
+            <!-- 1. NSIC Data Analyst Diploma -->
+            <div class="cert-card">
+                <div>
+                    <div class="cert-issuer">NSIC</div>
+                    <h3>NSIC Data Analyst Diploma</h3>
+                    <p>Covers core data analysis workflows, SQL querying, spreadsheet modeling, and reporting fundamentals.</p>
+                </div>
+                <a href="https://example.com/nsic-data-analyst-diploma" target="_blank" rel="noopener noreferrer" class="cert-link">
+                    <i class="fas fa-certificate"></i> View Certificate
+                </a>
+            </div>
+
+            <!-- 2. Financial Literacy - NISM -->
+            <div class="cert-card">
+                <div>
+                    <div class="cert-issuer">NISM</div>
+                    <h3>Financial Literacy</h3>
+                    <p>Focuses on personal finance principles, market basics, risk awareness, and regulatory concepts.</p>
+                </div>
+                <a href="https://drive.google.com/file/d/1Qav4qjGkBmzKXoGizLGAs2awDrasAm05/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="cert-link">
+                    <i class="fas fa-certificate"></i> View Certificate
+                </a>
+            </div>
+
+            <!-- 3. Deloitte Data Simulation - Forage -->
+            <div class="cert-card">
+                <div>
+                    <div class="cert-issuer">Forage , Deloitte</div>
+                    <h3>Deloitte Data Simulation</h3>
+                    <p>Practical job simulation involving data analysis, business insight generation, and stakeholder communication.</p>
+                </div>
+                <a href="https://example.com/deloitte-data-simulation-forage" target="_blank" rel="noopener noreferrer" class="cert-link">
+                    <i class="fas fa-certificate"></i> View Certificate
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+
+    <div class="contact-box">
+      <h2>Let's Connect!</h2>
+
+      <p>
+        Interested in data analytics opportunities,
+        collaboration and learning experiences.
+      </p>
+
+      <div class="socials">
+
+        <a
+          href="https://www.linkedin.com/in/priyanshi-solanki-84185a43b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          target="_blank"
+          rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+
+        <a href="mailto:priyanshii.1027@gmail.com">
+          Email Me ↗
+        </a>
+
+        <a href="https://drive.google.com/file/d/1ch9emMFuvDLhpZInOgxX4aGUu1CXINHk/view?usp=drivesdk">
+          Resume↗
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="year"></span> Priyanshi Solanki. All Rights Reserved.</p>
+  <p>Designed with purpose and powered by curiosity.</p>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+    });
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
